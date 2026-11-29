@@ -77,6 +77,7 @@ jobs:
           ctest --test-dir build/${{ matrix.arch }}/${{ matrix.config }}/assqlite --output-on-failure
           ctest --test-dir build/${{ matrix.arch }}/${{ matrix.config }}/fallguys --output-on-failure
           ctest --test-dir build/${{ matrix.arch }}/${{ matrix.config }}/slowdl --output-on-failure
+          ctest --test-dir build/${{ matrix.arch }}/${{ matrix.config }}/fixgmr --output-on-failure
 
       - name: Test x86-only components
         if: matrix.arch == 'x86'

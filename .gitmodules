@@ -34,3 +34,6 @@
 [submodule "assqlite"]
 	path = assqlite
 	url = https://github.com/metamod-svencoop/assqlite.git
+[submodule "fixgmr"]
+	path = fixgmr
+	url = https://github.com/metamod-svencoop/fixgmr.git

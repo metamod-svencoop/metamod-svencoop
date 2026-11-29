@@ -63,7 +63,8 @@ jobs:
             'asqcvar.pdb',
             'assqlite.pdb',
             'asusermsg.pdb',
-            'slowdl.pdb'
+            'slowdl.pdb',
+            'fixgmr.pdb'
           )
           if ('${{ matrix.arch }}' -eq 'x86') {
             $expectedPdbs += 'gsphysfix.pdb'
@@ -87,6 +88,7 @@ jobs:
           ctest --test-dir build/${{ matrix.arch }}/${{ matrix.config }}/assqlite -C ${{ matrix.config }} --output-on-failure
           ctest --test-dir build/${{ matrix.arch }}/${{ matrix.config }}/fallguys -C ${{ matrix.config }} --output-on-failure
           ctest --test-dir build/${{ matrix.arch }}/${{ matrix.config }}/slowdl -C ${{ matrix.config }} --output-on-failure
+          ctest --test-dir build/${{ matrix.arch }}/${{ matrix.config }}/fixgmr -C ${{ matrix.config }} --output-on-failure
 
       - name: Test x86-only components
         if: matrix.arch == 'x86'

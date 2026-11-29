@@ -176,6 +176,16 @@ Fixes server-side player movement against `SOLID_SLIDEBOX` studio models flagged
 
 [Documentation and supported builds](https://github.com/metamod-svencoop/gsphysfix)
 
+### fixgmr.dll (fixgmr.so)
+
+Stops a map with a global model replacement file (`globalmodellist`) from crashing the server with `SV_ModelIndex: model ... not precached` when a script or the game looks a model index up by the original model name. No ASExt dependency, no gamedata.
+
+* `sv_fixgmr` (default `1`) looks up listed models by their replacement, the model the game precached.
+* Finds the replacement file as the game does: the `worldspawn` key, then `default_map_settings.cfg` and `maps/<map>.cfg`.
+* Replaces the `sv_fixgmr` feature of asexthook; do not load both.
+
+[Documentation](https://github.com/metamod-svencoop/fixgmr)
+
 # Installation
 
 tutorial video: https://www.youtube.com/watch?v=r2NRp5TZmUM
@@ -203,7 +213,8 @@ Sven Co-op/ (or Sven Co-op Dedicated Server/)
 |           |   |   |-- asusermsg.dll (asusermsg.so)
 |           |   |   |-- fallguys.dll (fallguys.so)
 |           |   |   |-- slowdl.dll (slowdl.so)
-|           |   |   `-- gsphysfix.dll (gsphysfix.so, 32-bit only)
+|           |   |   |-- gsphysfix.dll (gsphysfix.so, 32-bit only)
+|           |   |   `-- fixgmr.dll (fixgmr.so)
 |           |-- gamedata/
 |           |   |-- asext/
 |           |   |-- fallguys/
@@ -308,7 +319,7 @@ AngelScript ABI. Invalid explicit paths fail; dependency source trees are read-o
 
 The aggregate injects its initialized local dependency trees and reuses vendor targets.
 `MMFG_BUILD_METAMOD`, `MMFG_BUILD_ASEXT`, `MMFG_BUILD_ASCURL`, `MMFG_BUILD_ASQCVAR`,
-`MMFG_BUILD_ASUSERMSG`, `MMFG_BUILD_FALLGUYS`, `MMFG_BUILD_SLOWDL`, and `MMFG_BUILD_GSPHYSFIX` may disable native components.
+`MMFG_BUILD_ASUSERMSG`, `MMFG_BUILD_FALLGUYS`, `MMFG_BUILD_SLOWDL`, `MMFG_BUILD_GSPHYSFIX`, and `MMFG_BUILD_FIXGMR` may disable native components.
 SDK consumption does not compile dependency plugins; their runtime loading stays unchanged.
 
 ## Formatting
