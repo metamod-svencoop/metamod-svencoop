@@ -214,7 +214,7 @@ Sven Co-op/ (or Sven Co-op Dedicated Server/)
 |           |   |   |-- fallguys.dll (fallguys.so)
 |           |   |   |-- slowdl.dll (slowdl.so)
 |           |   |   |-- gsphysfix.dll (gsphysfix.so, 32-bit only)
-|           |   |   `-- fixgmr.dll (fixgmr.so)
+|           |   |   `-- fixgmr.dll (fixgmr.so, 32-bit only)
 |           |-- gamedata/
 |           |   |-- asext/
 |           |   |-- fallguys/
@@ -278,7 +278,7 @@ cmake --build build/x86/Release --config Release --parallel 6
 cmake --install build/x86/Release --config Release
 ```
 
-For Windows x64 use `-B build/x64/Release -A x64 -DMMFG_SYNC_GAMEDATA=OFF` (`gsphysfix` is 32-bit only and disabled automatically on 64-bit targets). On Linux omit `-A Win32` and use `-DCMAKE_BUILD_TYPE=Release` (install `gcc-multilib` and `g++-multilib` for i386, or pass `-DMETAMOD_64BIT=ON -DMMFG_SYNC_GAMEDATA=OFF` with `build/x64/Release` for x86_64). For Debug use `build/<arch>/Debug` and `--config Debug` on Windows, or `-DCMAKE_BUILD_TYPE=Debug` on Linux. Configure a separate tree for each configuration.
+For Windows x64 use `-B build/x64/Release -A x64 -DMMFG_SYNC_GAMEDATA=OFF` (`gsphysfix` and `fixgmr` are 32-bit only and disabled automatically on 64-bit targets). On Linux omit `-A Win32` and use `-DCMAKE_BUILD_TYPE=Release` (install `gcc-multilib` and `g++-multilib` for i386, or pass `-DMETAMOD_64BIT=ON -DMMFG_SYNC_GAMEDATA=OFF` with `build/x64/Release` for x86_64). For Debug use `build/<arch>/Debug` and `--config Debug` on Windows, or `-DCMAKE_BUILD_TYPE=Debug` on Linux. Configure a separate tree for each configuration.
 Installation places the complete `addons/` payload under `install/<arch>/<Config>/` (with binaries in `addons/metamod/dlls/<win32|win64|linux|linux64>/`), including Windows PDBs, the default multi-architecture `plugins.ini`, and `addons/metamod/gamedata/` (32-bit builds). Copy that directory's contents into the game's `svencoop/` directory; 32-bit and 64-bit archives can be extracted into the same `svencoop/` tree side by side. Note that 64-bit builds require a 64-bit engine exposing `IGameDllProxyHost` and `GoldSrcExt` contracts (such as HLND2T). An explicit `CMAKE_INSTALL_PREFIX` or `cmake --install --prefix` overrides the default; existing trees retain their cached prefix.
 Release archives retain their existing `build/addons/` layout for installation.
 The existing `scripts/build-*.bat` and `scripts/build-*.sh` names remain compatibility
