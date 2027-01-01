@@ -30,6 +30,8 @@ This metamod is based on [Bots-United's metamod-p](https://github.com/Bots-Unite
 
 [Sven JIT](https://github.com/DrAbcOfficial/sven_jit)
 
+[SvenEnhancer](https://github.com/ltibm/SvenEnhancer) - AngelScript extensions: JSON, TOML, MySQL, SQLite, REST, WebSocket and voice management
+
 # Plugins
 
 All plugins below are loaded by this metamod. They are installed into per-architecture
